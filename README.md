@@ -12,8 +12,9 @@ Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions: ©
 
 ## What it does
 
-This MCP server exposes **114 tools** that let an AI agent:
+This MCP server exposes **115 tools** that let an AI agent:
 
+- **Environment check** — `catia_check_environment`: one read-only report with host/OS/Python, COM/pywin32, CATIA release, workbench and factory/Measurable probes, active document (or null), MCP transport/tool count, per-check results and an overall status.
 - **Hide/show** bodies in the active Part and top-level components in an Assembly, by name, without deleting them.
 - **Batch** many validated tool calls in one round trip, with dry-run, stop/continue policy and a per-step report.
 - **Create and manage documents** — new Part, Product (assembly), open, save, close
@@ -27,7 +28,7 @@ This MCP server exposes **114 tools** that let an AI agent:
 - **Export** — STEP, IGES, STL, 3DXML, VRML, screenshots
 - **View control** — set standard views, fit all, capture screenshots
 - **Drafting** — Drawing documents, generative views (axis- or face-driven), projection/section/detail views, 3D-driven dimensions, text and tables (experimental, field-contributed)
-- **Diagnostics** — report the CATIA release and probe which automation APIs the installation exposes
+- **Diagnostics** — `catia_diagnose` reports the CATIA release and probes which automation APIs the installation exposes; `catia_check_environment` returns the fuller status contract (host, COM/pywin32, workbenches/factories, active document, checks and overall status). Both are read-only and available in `--read-only` mode.
 
 ## Requirements
 
@@ -71,11 +72,11 @@ and the tool results (the `catia_diagnose` tool output is the ideal payload).
 
 ## Install from a Release (Windows)
 
-Download the newest `CatiaV5MCP-Setup-1.0.0-win64.exe` from
+Download the newest `CatiaV5MCP-Setup-1.0.1-win64.exe` from
 [Releases](../../releases) and double-click it. The installer is per-user
 (no admin/UAC) and installs to
 `%LOCALAPPDATA%\Programs\CATIA V5 MCP`, with a Start Menu entry. It also
-publishes `catia-v5-mcp-plus-1.0.0-win64.zip`, a portable onedir build.
+publishes `catia-v5-mcp-plus-1.0.1-win64.zip`, a portable onedir build.
 
 The installer does **not** install Python and does **not** edit your MCP client
 config. Point your client at

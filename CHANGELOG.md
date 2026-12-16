@@ -17,7 +17,17 @@ All notable changes to this project are documented here.
 - Tool count 111 -> 114; read-only mode still exposes 21 inspection tools (batch/visibility are write tools and are not registered).
 - Project renamed to `catia-v5-mcp-plus` 1.0.0; README/attribution/packaging updated.
 
-## [Unreleased]
+## [1.0.1] - 2026-12-16
+
+### Added
+
+- `catia_check_environment`: one read-only report with host/OS/Python, COM/pywin32, CATIA release, workbench and factory/Measurable probes, active document (or null), MCP transport/tool count, per-check results and an overall `ok`/`degraded`/`error` status. It reuses the `catia_diagnose` probes, skips factory probes with no active Part, falls back to the factory when `GetWorkbench("PartDesign")` rejects the id, and never creates or modifies a document.
+- `DiagnosticsTools.collect()` exposes the diagnosis as a dict; `catia_diagnose` still returns the same JSON (single-workbench output).
+
+### Changed
+
+- Tool count 114 -> 115; read-only mode now exposes 22 tools (adds `catia_check_environment`).
+- The environment report includes per-check details and notes for degraded/error states.
 
 ### Fixed
 - **Moving a component wrote a zero rotation matrix** (found on V5-6R2020

@@ -7,6 +7,7 @@ import asyncio
 import json
 import logging
 import os
+import socket
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -30,6 +31,7 @@ from catia_mcp.batch import BatchTools
 from catia_mcp.tools.measurement import MeasurementTools
 from catia_mcp.tools.part_design import PartDesignTools
 from catia_mcp.tools.sketcher import SketcherTools
+from catia_mcp.tools.environment import EnvironmentTools
 from catia_mcp.tools.visibility import VisibilityTools
 
 def _default_log_path() -> str:
@@ -106,6 +108,7 @@ READ_ONLY_TOOLS = frozenset(
         "catia_connect",
         "catia_disconnect",
         "catia_diagnose",
+        "catia_check_environment",
         "catia_open_document",
         "catia_list_documents",
         "catia_get_active_document_info",
@@ -131,6 +134,8 @@ READ_ONLY_TOOLS = frozenset(
 class CATIAMCPServer:
     def __init__(self, read_only: bool = False) -> None:
         self.read_only = read_only
+        self.transport = "stdio"
+        self.endpoint: str | None = None
         self.server = Server("catia-v5-mcp")
         self.connection = CATIAConnection()
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="catia-sta")
@@ -146,6 +151,7 @@ class CATIAMCPServer:
         self.measurement_tools = MeasurementTools(self.connection)
         self.export_tools = ExportTools(self.connection)
         self.visibility_tools = VisibilityTools(self.connection)
+        self.environment_tools = EnvironmentTools(self.connection, self._mcp_info)
         self._tool_modules: list[Any] = [
             self.document_tools,
             self.sketcher_tools,
@@ -159,6 +165,7 @@ class CATIAMCPServer:
             self.measurement_tools,
             self.export_tools,
             self.visibility_tools,
+            self.environment_tools,
         ]
         self._tool_router: dict[str, Any] = {}
         self._schemas: dict[str, dict] = {}
@@ -190,6 +197,14 @@ class CATIAMCPServer:
             self._schemas[name] = definition["inputSchema"]
 
         self._setup_handlers()
+
+    def _mcp_info(self) -> dict[str, Any]:
+        """Snapshot of transport/endpoint/tool count for the environment report."""
+        return {
+            "transport": self.transport,
+            "endpoint": self.endpoint,
+            "tool_count": len(self._tool_router),
+        }
 
     def _dispatch_for_batch(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Execute one tool for the batch runner and return its structured dict."""
@@ -314,6 +329,13 @@ class CATIAMCPServer:
     async def run_http(self, host: str, port: int, token: str | None) -> None:
         from catia_mcp.http_transport import serve
 
+        self.transport = "streamable-http"
+        if host in {"0.0.0.0", "::", ""}:
+            try:
+                host = socket.gethostbyname(socket.gethostname())
+            except OSError:
+                host = "127.0.0.1"
+        self.endpoint = f"http://{host}:{port}/mcp"
         logger.info("Starting CATIA V5 MCP Server (HTTP): %d tools", len(self._tool_router))
         try:
             await serve(self.server, host, port, token)

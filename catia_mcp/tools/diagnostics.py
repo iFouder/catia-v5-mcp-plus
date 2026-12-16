@@ -101,17 +101,25 @@ class DiagnosticsTools:
             case _:
                 raise ValueError(f"Unknown diagnostics tool: {tool_name}")
 
-    def _diagnose(self) -> str:
+    def collect(self, *, full_workbenches: bool = False) -> dict[str, Any]:
+        """Return the diagnosis as a JSON-serializable dict.
+
+        ``full_workbenches=True`` also probes PartDesign, GenerativeShapeDesign
+        and Sketcher; ``catia_diagnose`` keeps the original single-workbench
+        output by default so its contract does not change.
+        """
         self.conn.ensure_connected()
         app = self.conn.app
 
         report: dict[str, Any] = {"python": self._python_info(app)}
         report["catia"] = self._catia_info(app)
-        report["workbenches"] = self._workbench_probe()
+        report["workbenches"] = self._workbench_probe(full=full_workbenches)
         report["factories"] = self._factory_probe()
         report["notes"] = self._notes(report)
+        return report
 
-        return json.dumps(report, indent=2)
+    def _diagnose(self) -> str:
+        return json.dumps(self.collect(), indent=2)
 
     def _python_info(self, app: Any) -> dict[str, Any]:
         info: dict[str, Any] = {
@@ -152,12 +160,14 @@ class DiagnosticsTools:
             pass
         return info
 
-    def _workbench_probe(self) -> dict[str, str]:
+    def _workbench_probe(self, *, full: bool = False) -> dict[str, Any]:
         # GetWorkbench is a Document method in the V5 automation model, so
         # probing needs an open document. SPAWorkbench is what the
-        # measurement tools rely on. Note that "PartDesign" is NOT a valid
-        # GetWorkbench id: Part Design is reached through Part.ShapeFactory,
-        # so a GetWorkbench("PartDesign") failure proves nothing.
+        # measurement tools rely on. The spec asks for PartDesign and
+        # GenerativeShapeDesign/Sketcher too; on some releases "PartDesign"
+        # is not a valid GetWorkbench id (Part Design is reached through
+        # Part.ShapeFactory), so the raw error is kept rather than guessing.
+        # See the "unavailable: ..." values in the output.
         try:
             doc = self.conn.active_document
         except Exception:
@@ -170,7 +180,12 @@ class DiagnosticsTools:
                 )
             }
         probes = {}
-        for wb in ("SPAWorkbench",):
+        ids = ["SPAWorkbench"]
+        if full:
+            # The spec asks for the common workbench ids. Probe them but keep
+            # the raw error in the value so a false negative is visible.
+            ids += ["PartDesign", "GenerativeShapeDesign", "Sketcher"]
+        for wb in ids:
             try:
                 doc.GetWorkbench(wb)
                 probes[wb] = "available"
