@@ -12,7 +12,7 @@ DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-OutputDir=Output
+OutputDir=..\Output
 OutputBaseFilename=CatiaV5MCP-Setup-{#MyAppVersion}-win64
 Compression=lzma2
 SolidCompression=yes
@@ -23,7 +23,7 @@ CloseApplications=yes
 RestartApplications=no
 
 [Files]
-Source: "dist\CatiaV5MCP\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\CatiaV5MCP\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
