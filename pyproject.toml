@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catia-v5-mcp-plus"
+version = "1.0.0"
+description = "CATIA V5 MCP server with batch execution and visibility tools; Windows installer builds via GitHub Actions"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "iFouder" },
+    { name = "Adam M'HAMDI" },
+    { name = "Ondřej Schiller" },
+    { name = "Chong Zhu" },
+]
+keywords = ["catia", "catia-v5", "mcp", "claude", "dassault-systemes", "cad", "automation"]
+dependencies = [
+    "mcp>=1.27.0,<2",
+    "pywin32>=306",
+    "jsonschema>=4.20,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4.0",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[project.urls]
+Repository = "https://github.com/iFouder/catia-v5-mcp-plus"
+
+[project.scripts]
+catia-mcp = "catia_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["catia_mcp*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

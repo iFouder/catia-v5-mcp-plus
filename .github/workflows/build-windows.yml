@@ -1,0 +1,57 @@
+name: build-windows
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,build]"
+
+      - name: Build PyInstaller onedir
+        run: >
+          pyinstaller --noconfirm --clean --onedir --console --name CatiaV5MCP
+          --hidden-import pythoncom
+          --hidden-import win32com.client
+          catia_mcp/__main__.py
+
+      - name: Build Inno Setup installer
+        run: |
+          choco install innosetup --no-progress -y
+          iscc packaging\CatiaV5MCP.iss
+
+      - name: Package portable zip
+        run: |
+          Compress-Archive -Path dist\CatiaV5MCP -DestinationPath dist\catia-v5-mcp-plus-${{ github.ref_name }}-win64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            Output/CatiaV5MCP-Setup-1.0.0-win64.exe
+            dist/catia-v5-mcp-plus-*-win64.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Output/CatiaV5MCP-Setup-1.0.0-win64.exe
+            dist/catia-v5-mcp-plus-*-win64.zip
+          generate_release_notes: true
