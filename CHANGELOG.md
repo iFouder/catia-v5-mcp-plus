@@ -2,20 +2,11 @@
 
 All notable changes to this project are documented here.
 
-## [1.0.0] - 2026-12-16
+## [1.0.2] - 2026-12-16
 
 ### Added
 
-- `catia_hide_show_body` and `catia_hide_show_component`: show/hide Part bodies and top-level assembly components by name via selection + `VisProperties.SetShow`; structured errors for missing objects/wrong document type; readable `Visible` state when CATIA exposes it.
-- `catia_batch`: ordered multi-tool execution with full pre-execution schema validation, `dry_run`, `stop_on_error` (default true), per-step timings/errors/operation ids, totals/remaining/stopped_early, and no-rollback reporting. Rejects nested batch/connect/disconnect and oversized batches.
-- Windows packaging: PyInstaller onedir + Inno Setup per-user installer, portable zip, and a `windows-latest` GitHub Actions workflow that builds/releases assets on `v*` tags.
-- Writable log location (`%LOCALAPPDATA%\CatiaV5MCP\catia_mcp.log`, overridable with `CATIA_MCP_LOG`) so the frozen installer can write logs outside Program Files.
-- Offline tests for batch pre-validation/dry-run/stop semantics and visibility resolution with fake COM collections.
-
-### Changed
-
-- Tool count 111 -> 114; read-only mode still exposes 21 inspection tools (batch/visibility are write tools and are not registered).
-- Project renamed to `catia-v5-mcp-plus` 1.0.0; README/attribution/packaging updated.
+- `catia_activate_node`: activates CGR assembly nodes (top-level components or one by name) via `Product.Activate2()`, refreshes the view, and reports per-component toggle errors. Contributed by h0057 (MIT); see `THIRD_PARTY_NOTICES.md`.
 
 ## [1.0.1] - 2026-12-16
 
@@ -220,6 +211,21 @@ All notable changes to this project are documented here.
   unit (mm, field-observed on V5R20 via GetPlane on a real part), unlike
   Area/Volume which are MKS. The 0.2.2 conversion multiplied them by
   1000; removed.
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- `catia_hide_show_body` and `catia_hide_show_component`: show/hide Part bodies and top-level assembly components by name via selection + `VisProperties.SetShow`; structured errors for missing objects/wrong document type; readable `Visible` state when CATIA exposes it.
+- `catia_batch`: ordered multi-tool execution with full pre-execution schema validation, `dry_run`, `stop_on_error` (default true), per-step timings/errors/operation ids, totals/remaining/stopped_early, and no-rollback reporting. Rejects nested batch/connect/disconnect and oversized batches.
+- Windows packaging: PyInstaller onedir + Inno Setup per-user installer, portable zip, and a `windows-latest` GitHub Actions workflow that builds/releases assets on `v*` tags.
+- Writable log location (`%LOCALAPPDATA%\CatiaV5MCP\catia_mcp.log`, overridable with `CATIA_MCP_LOG`) so the frozen installer can write logs outside Program Files.
+- Offline tests for batch pre-validation/dry-run/stop semantics and visibility resolution with fake COM collections.
+
+### Changed
+
+- Tool count 111 -> 114; read-only mode still exposes 21 inspection tools (batch/visibility are write tools and are not registered).
+- Project renamed to `catia-v5-mcp-plus` 1.0.0; README/attribution/packaging updated.
 
 ## [0.2.2] — 2026-10-04
 

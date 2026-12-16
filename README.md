@@ -8,11 +8,13 @@ A Windows-ready derivative of [daiemon12/catia-v5-mcp-server](https://github.com
 [![CI](https://github.com/iFouder/catia-v5-mcp-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/iFouder/catia-v5-mcp-plus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions: © 2026 iFouder (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions
+(hide/show, batch, environment check, packaging, tests): © 2026 iFouder (MIT).
+`catia_activate_node`: © 2026 h0057 (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## What it does
 
-This MCP server exposes **115 tools** that let an AI agent:
+This MCP server exposes **116 tools** that let an AI agent:
 
 - **Environment check** — `catia_check_environment`: one read-only report with host/OS/Python, COM/pywin32, CATIA release, workbench and factory/Measurable probes, active document (or null), MCP transport/tool count, per-check results and an overall status.
 - **Hide/show** bodies in the active Part and top-level components in an Assembly, by name, without deleting them.
@@ -22,6 +24,7 @@ This MCP server exposes **115 tools** that let an AI agent:
 - **Part Design** — Pad, Pocket, Shaft, Groove, Fillet, Chamfer, Hole, Shell, Draft, Thickness, Split Solid, Patterns (rectangular/circular/user), Mirror, Body management, Boolean operations (Add, Remove, Intersect, Assemble, Union Trim)
 - **Generative Shape Design (GSD)** — 3D wireframe (points, lines, planes, splines, circles), Multi-sections Surface (loft), Sweep, Extrude, Revolve, Fill, Blend, Offset, Join, Split, Trim, Symmetry, ThickSurface/CloseSurface to solids
 - **Assembly** — add components, Fix/Coincidence/Offset/Angle constraints, move/rotate
+- **CGR node activation** — `catia_activate_node` activates top-level assembly components (or one by name) with `Product.Activate2()` so CGR-inserted geometry becomes visible; reports per-component toggle errors.
 - **Measurement** — distance, inertia, bounding box, parameters
 - **Knowledgeware** — user parameters, formulas, design tables, relations
 - **Kinematics** — DMU revolute and prismatic joints, mechanism inspection and driving (needs the DMU Kinematics license)
@@ -70,13 +73,33 @@ and awaits live confirmation on real CATIA; reports welcome.
 Reports from other releases are welcome, open an issue with your CATIA version
 and the tool results (the `catia_diagnose` tool output is the ideal payload).
 
+### CGR node activation (`catia_activate_node`)
+
+When CATIA uses CGR and "product visualization" is off, components inserted
+with `AddComponentsFromFiles` can remain deactivated (wireframe or blank).
+Call `catia_activate_node` with no `component_name` to activate every top-level
+component in the active Product, or pass a name for one node. It calls
+`Product.Activate2()` — the GUI "Activate Node" equivalent; `Activate()` is not
+available on B28 — and refreshes the view.
+
+`Activate2()` is a toggle: a second call on an active node raises, which the
+tool reports per component as `status: error`. That usually means the node was
+already active/visible, not necessarily a failure. It does not need a material
+license. If `Product`/`Activate2` fail to resolve, check for a polluted
+early-bound pywin32 `gen_py` cache (use late binding or clear
+`%TEMP%\gen_py`). This is a write tool, so it is not exposed in `--read-only`
+mode; restart the MCP client (or open a new session) after updating so the
+tool list includes it.
+
+Contributed by h0057 (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Install from a Release (Windows)
 
-Download the newest `CatiaV5MCP-Setup-1.0.1-win64.exe` from
+Download the newest `CatiaV5MCP-Setup-1.0.2-win64.exe` from
 [Releases](../../releases) and double-click it. The installer is per-user
 (no admin/UAC) and installs to
 `%LOCALAPPDATA%\Programs\CATIA V5 MCP`, with a Start Menu entry. It also
-publishes `catia-v5-mcp-plus-1.0.1-win64.zip`, a portable onedir build.
+publishes `catia-v5-mcp-plus-1.0.2-win64.zip`, a portable onedir build.
 
 The installer does **not** install Python and does **not** edit your MCP client
 config. Point your client at

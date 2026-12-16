@@ -15,12 +15,13 @@ from catia_mcp.server import CATIAMCPServer
 
 def test_registered_tools_and_schemas_are_unchanged():
     server = CATIAMCPServer()
-    assert len(server._tool_router) == 115
+    assert len(server._tool_router) == 116
     for name in (
         "catia_hide_show_body",
         "catia_hide_show_component",
         "catia_batch",
         "catia_check_environment",
+        "catia_activate_node",
     ):
         assert name in server._tool_router
     assert not any(name.startswith("catia_caa") for name in server._tool_router)

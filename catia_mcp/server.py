@@ -20,6 +20,7 @@ from mcp.types import CallToolResult, TextContent, Tool
 from catia_mcp.connection import CATIAConnection
 from catia_mcp.results import operation_result
 from catia_mcp.tools.assembly import AssemblyTools
+from catia_mcp.tools.activate_node import ActivateNodeTools
 from catia_mcp.tools.diagnostics import DiagnosticsTools
 from catia_mcp.tools.document import DocumentTools
 from catia_mcp.tools.drawing import DraftingTools
@@ -148,6 +149,7 @@ class CATIAMCPServer:
         self.knowledge_tools = KnowledgeTools(self.connection)
         self.kinematics_tools = KinematicsTools(self.connection)
         self.assembly_tools = AssemblyTools(self.connection)
+        self.activate_node_tools = ActivateNodeTools(self.connection)
         self.measurement_tools = MeasurementTools(self.connection)
         self.export_tools = ExportTools(self.connection)
         self.visibility_tools = VisibilityTools(self.connection)
@@ -162,6 +164,7 @@ class CATIAMCPServer:
             self.knowledge_tools,
             self.kinematics_tools,
             self.assembly_tools,
+            self.activate_node_tools,
             self.measurement_tools,
             self.export_tools,
             self.visibility_tools,
