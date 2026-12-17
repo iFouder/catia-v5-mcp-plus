@@ -10,11 +10,11 @@ A Windows-ready derivative of [daiemon12/catia-v5-mcp-server](https://github.com
 
 Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions
 (hide/show, batch, environment check, packaging, tests): © 2026 iFouder (MIT).
-`catia_activate_node`: © 2026 h0057 (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`catia_activate_node` / `catia_deactivate_node`: © 2026 h0057 (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## What it does
 
-This MCP server exposes **116 tools** that let an AI agent:
+This MCP server exposes **117 tools** that let an AI agent:
 
 - **Environment check** — `catia_check_environment`: one read-only report with host/OS/Python, COM/pywin32, CATIA release, workbench and factory/Measurable probes, active document (or null), MCP transport/tool count, per-check results and an overall status.
 - **Hide/show** bodies in the active Part and top-level components in an Assembly, by name, without deleting them.
@@ -24,7 +24,7 @@ This MCP server exposes **116 tools** that let an AI agent:
 - **Part Design** — Pad, Pocket, Shaft, Groove, Fillet, Chamfer, Hole, Shell, Draft, Thickness, Split Solid, Patterns (rectangular/circular/user), Mirror, Body management, Boolean operations (Add, Remove, Intersect, Assemble, Union Trim)
 - **Generative Shape Design (GSD)** — 3D wireframe (points, lines, planes, splines, circles), Multi-sections Surface (loft), Sweep, Extrude, Revolve, Fill, Blend, Offset, Join, Split, Trim, Symmetry, ThickSurface/CloseSurface to solids
 - **Assembly** — add components, Fix/Coincidence/Offset/Angle constraints, move/rotate
-- **CGR node activation** — `catia_activate_node` activates top-level assembly components (or one by name) with `Product.Activate2()` so CGR-inserted geometry becomes visible; reports per-component toggle errors.
+- **CGR terminal nodes** — `catia_activate_node` / `catia_deactivate_node` recursively call `Product.ActivateDefaultShape()` / `DesactivateDefaultShape()` (the GUI commands), are idempotent, and read back `GetActiveShapeName()`; deeply buried components are included.
 - **Measurement** — distance, inertia, bounding box, parameters
 - **Knowledgeware** — user parameters, formulas, design tables, relations
 - **Kinematics** — DMU revolute and prismatic joints, mechanism inspection and driving (needs the DMU Kinematics license)
@@ -73,33 +73,42 @@ and awaits live confirmation on real CATIA; reports welcome.
 Reports from other releases are welcome, open an issue with your CATIA version
 and the tool results (the `catia_diagnose` tool output is the ideal payload).
 
-### CGR node activation (`catia_activate_node`)
+### CGR terminal node activation/deactivation
 
 When CATIA uses CGR and "product visualization" is off, components inserted
-with `AddComponentsFromFiles` can remain deactivated (wireframe or blank).
-Call `catia_activate_node` with no `component_name` to activate every top-level
-component in the active Product, or pass a name for one node. It calls
-`Product.Activate2()` — the GUI "Activate Node" equivalent; `Activate()` is not
-available on B28 — and refreshes the view.
+with `AddComponentsFromFiles` can remain deactivated (wireframe or blank). The
+GUI commands are "Activate Terminal Node" / "Deactivate Terminal Node".
 
-`Activate2()` is a toggle: a second call on an active node raises, which the
-tool reports per component as `status: error`. That usually means the node was
-already active/visible, not necessarily a failure. It does not need a material
-license. If `Product`/`Activate2` fail to resolve, check for a polluted
-early-bound pywin32 `gen_py` cache (use late binding or clear
-`%TEMP%\gen_py`). This is a write tool, so it is not exposed in `--read-only`
-mode; restart the MCP client (or open a new session) after updating so the
-tool list includes it.
+`catia_activate_node` with no `component_name` applies to every top-level
+component; with a name it applies to that component and all descendants. It
+recursively calls `Product.ActivateDefaultShape()` — the real API behind the
+GUI command. `catia_deactivate_node` is the exact inverse and recursively calls
+`Product.DesactivateDefaultShape()` (CATIA's spelling, not "Deactivate").
+Both are idempotent, so re-calling on an already-active/inactive node is safe.
+
+Each result entry has `name` (a path such as `Part1.1/Sub1.1`), `status`
+(`activated`/`deactivated`/`error`), and an `active_shape` read back from
+`GetActiveShapeName()`. An empty `active_shape` usually means that part has no
+usable shape (for example a CGR-only or empty part), not necessarily failure.
+The walk covers the whole product tree, so deeply buried parts are included.
+
+This does not need a material license. If `Product`/the shape methods fail to
+resolve, check for a polluted early-bound pywin32 `gen_py` cache (use late
+binding or clear `%TEMP%\gen_py`). Run it in the interactive CATIA session (the
+standalone example uses `GetActiveObject` to attach to the existing instance).
+These are write tools, so they are not exposed in `--read-only` mode; restart
+the MCP client (or open a new session) after updating so the tool list includes
+both.
 
 Contributed by h0057 (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Install from a Release (Windows)
 
-Download the newest `CatiaV5MCP-Setup-1.0.2-win64.exe` from
+Download the newest `CatiaV5MCP-Setup-1.0.3-win64.exe` from
 [Releases](../../releases) and double-click it. The installer is per-user
 (no admin/UAC) and installs to
 `%LOCALAPPDATA%\Programs\CATIA V5 MCP`, with a Start Menu entry. It also
-publishes `catia-v5-mcp-plus-1.0.2-win64.zip`, a portable onedir build.
+publishes `catia-v5-mcp-plus-1.0.3-win64.zip`, a portable onedir build.
 
 The installer does **not** install Python and does **not** edit your MCP client
 config. Point your client at

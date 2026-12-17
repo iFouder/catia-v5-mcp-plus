@@ -2,7 +2,23 @@
 
 All notable changes to this project are documented here.
 
-## [1.0.2] - 2026-12-16
+## [1.0.3] - 2026-12-17
+
+### Added
+
+- `catia_deactivate_node`: exact inverse of `catia_activate_node`, recursively calling `Product.DesactivateDefaultShape()` and returning per-node `status`/`active_shape`.
+
+### Fixed
+
+- `catia_activate_node` now uses the correct CATIA V5 API: recursive
+  `Product.ActivateDefaultShape()` (not the non-existent `Activate2()`), with
+  `Product.DesactivateDefaultShape()` for deactivation. Commands are idempotent,
+  so re-calls on already-active/inactive nodes are safe, and deeply buried
+  components are included. Per-node `active_shape` is read back from
+  `GetActiveShapeName()`; empty usually means the part has no usable shape.
+  v2 was retested by the contributor. Tool count 116 -> 117; read-only still 22.
+
+## [1.0.2] - 2026-12-16 (superseded by 1.0.3)
 
 ### Added
 

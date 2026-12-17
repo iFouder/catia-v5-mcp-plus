@@ -68,12 +68,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## catia_activate_node (contributed tool)
+## catia_terminal_node / catia_activate_node (contributed tools)
 
-`catia_mcp/tools/activate_node.py` is the `catia_activate_node` tool from the
-contributed `catia_activate_node` package by h0057 (MIT). It calls
-`Product.Activate2()` on CGR assembly components; see the package README for
-usage and the toggle/license caveats.
+`catia_mcp/tools/activate_node.py` is the v2 `catia_terminal_node` package by
+h0057 (MIT). It provides `catia_activate_node` and
+`catia_deactivate_node`, recursively calling
+`Product.ActivateDefaultShape()` / `Product.DesactivateDefaultShape()` and
+reading back `GetActiveShapeName()`; the commands are idempotent. See the
+package README for usage and the interactive-session/gen_py caveats.
 
 ```
 MIT License

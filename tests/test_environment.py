@@ -99,7 +99,7 @@ def _tools(report, doc=_PartDoc(), error=None):
         lambda: {
             "transport": "streamable-http",
             "endpoint": "http://192.168.112.66:8766/mcp",
-            "tool_count": 116,
+            "tool_count": 117,
         },
         _Diag(report, error),
     )
@@ -113,7 +113,7 @@ def test_check_environment_ok_contract():
     assert out["com"]["binding"] == "CDispatch"
     assert out["active_document"]["type"] == "CATPart"
     assert out["active_document"]["name"] == "Part7.CATPart"
-    assert out["mcp_server"]["tool_count"] == 116
+    assert out["mcp_server"]["tool_count"] == 117
     assert set(out["workbenches"]) == {
         "SPAWorkbench",
         "PartDesign",
