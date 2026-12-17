@@ -108,7 +108,7 @@ Download the newest `CatiaV5MCP-Setup-1.0.3-win64.exe` from
 [Releases](../../releases) and double-click it. The installer is per-user
 (no admin/UAC) and installs to
 `%LOCALAPPDATA%\Programs\CATIA V5 MCP`, with a Start Menu entry. It also
-publishes `catia-v5-mcp-plus-1.0.3-win64.zip`, a portable onedir build.
+publishes `catia-v5-mcp-plus-v1.0.3-win64.zip`, a portable onedir build.
 
 The installer does **not** install Python and does **not** edit your MCP client
 config. Point your client at
