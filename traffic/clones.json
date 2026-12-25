@@ -1,0 +1,79 @@
+{
+  "totals": {
+    "count": 130,
+    "uniques_last_seen": 70,
+    "count_last_window": 130
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-09T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-11T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-12T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-13T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-14T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-15T00:00:00Z",
+      "count": 0,
+      "uniques": 0
+    },
+    {
+      "timestamp": "2026-12-16T00:00:00Z",
+      "count": 80,
+      "uniques": 41
+    },
+    {
+      "timestamp": "2026-12-17T00:00:00Z",
+      "count": 23,
+      "uniques": 10
+    },
+    {
+      "timestamp": "2026-12-18T00:00:00Z",
+      "count": 7,
+      "uniques": 7
+    },
+    {
+      "timestamp": "2026-12-19T00:00:00Z",
+      "count": 4,
+      "uniques": 4
+    },
+    {
+      "timestamp": "2026-12-20T00:00:00Z",
+      "count": 4,
+      "uniques": 3
+    },
+    {
+      "timestamp": "2026-12-21T00:00:00Z",
+      "count": 4,
+      "uniques": 4
+    },
+    {
+      "timestamp": "2026-12-22T00:00:00Z",
+      "count": 8,
+      "uniques": 8
+    }
+  ]
+}
