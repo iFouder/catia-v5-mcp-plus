@@ -7,6 +7,8 @@ A Windows-ready derivative of [daiemon12/catia-v5-mcp-server](https://github.com
 [![Release](https://img.shields.io/github/v/release/iFouder/catia-v5-mcp-plus)](https://github.com/iFouder/catia-v5-mcp-plus/releases)
 [![CI](https://github.com/iFouder/catia-v5-mcp-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/iFouder/catia-v5-mcp-plus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FiFouder%2Fcatia-v5-mcp-plus%2Fmain%2Ftraffic%2Fbadge-clones.json)](https://github.com/iFouder/catia-v5-mcp-plus/blob/main/traffic/clones.csv)
+[![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FiFouder%2Fcatia-v5-mcp-plus%2Fmain%2Ftraffic%2Fbadge-views.json)](https://github.com/iFouder/catia-v5-mcp-plus/blob/main/traffic/views.csv)
 
 Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions
 (hide/show, batch, environment check, packaging, tests): © 2026 iFouder (MIT).

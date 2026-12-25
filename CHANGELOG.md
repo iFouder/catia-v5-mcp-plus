@@ -30,6 +30,18 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- README badges for cumulative repository clones/views, served from
+  `traffic/badge-clones.json` / `traffic/badge-views.json` (written daily by
+  the `Archive repo traffic` workflow).
+
+### Changed
+
+- GitHub Actions: bumped to the Node.js 24 majors (checkout v7, setup-python v7,
+  upload-artifact v7, softprops/action-gh-release v3), removing the
+  "Node.js 20 is deprecated" warning from workflow runs.
+
 ## [1.0.3] - 2026-12-17
 
 ### Added
