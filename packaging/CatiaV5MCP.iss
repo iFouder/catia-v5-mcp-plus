@@ -1,4 +1,4 @@
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.1.1"
 #define MyAppName "CATIA V5 MCP"
 #define MyAppExeName "CatiaV5MCP.exe"
 

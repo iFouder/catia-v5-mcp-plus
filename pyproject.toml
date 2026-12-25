@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catia-v5-mcp-plus"
-version = "1.1.0"
+version = "1.1.1"
 description = "CATIA V5 MCP server with batch execution, visibility, and seven-view rendering tools; Windows installer builds via GitHub Actions"
 readme = "README.md"
 license = "MIT"

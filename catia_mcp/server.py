@@ -17,6 +17,7 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import CallToolResult, TextContent, Tool
 
+from catia_mcp import __version__
 from catia_mcp.connection import CATIAConnection
 from catia_mcp.results import operation_result
 from catia_mcp.tools.assembly import AssemblyTools
@@ -141,7 +142,7 @@ class CATIAMCPServer:
         self.read_only = read_only
         self.transport = "stdio"
         self.endpoint: str | None = None
-        self.server = Server("catia-v5-mcp")
+        self.server = Server("catia-v5-mcp", version=__version__)
         self.connection = CATIAConnection()
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="catia-sta")
         self.document_tools = DocumentTools(self.connection)

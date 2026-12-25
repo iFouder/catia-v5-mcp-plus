@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.1] - 2026-12-25
+
+### Fixed
+
+- Server version reporting: `__version__` was still `0.2.2` and the MCP
+  `Server` instance was created without an explicit version, so the handshake
+  advertised the `mcp` package version (1.30.0) instead of 1.1.0. 1.1.1 bumps
+  the package version and passes it explicitly to the MCP server.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
