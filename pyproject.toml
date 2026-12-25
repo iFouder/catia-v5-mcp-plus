@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catia-v5-mcp-plus"
-version = "1.0.3"
-description = "CATIA V5 MCP server with batch execution and visibility tools; Windows installer builds via GitHub Actions"
+version = "1.1.0"
+description = "CATIA V5 MCP server with batch execution, visibility, and seven-view rendering tools; Windows installer builds via GitHub Actions"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -18,8 +18,9 @@ authors = [
 keywords = ["catia", "catia-v5", "mcp", "claude", "dassault-systemes", "cad", "automation"]
 dependencies = [
     "mcp>=1.27.0,<2",
-    "pywin32>=306",
+    "pywin32>=306; sys_platform == 'win32'",
     "jsonschema>=4.20,<5",
+    "Pillow>=10,<12",
 ]
 
 [project.optional-dependencies]
@@ -43,3 +44,8 @@ include = ["catia_mcp*"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# COM wrappers intentionally use broad exception handling for optional APIs.
+"catia_mcp/render_views/**" = ["BLE001", "S110", "S112", "SIM102"]
+"catia_mcp/tools/render_views.py" = ["BLE001"]

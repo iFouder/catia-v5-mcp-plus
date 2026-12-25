@@ -30,10 +30,12 @@ from catia_mcp.tools.knowledge import KnowledgeTools
 from catia_mcp.tools.kinematics import KinematicsTools
 from catia_mcp.batch import BatchTools
 from catia_mcp.tools.measurement import MeasurementTools
+from catia_mcp.tools.vehicle_layout import VehicleLayoutTools
 from catia_mcp.tools.part_design import PartDesignTools
 from catia_mcp.tools.sketcher import SketcherTools
 from catia_mcp.tools.environment import EnvironmentTools
 from catia_mcp.tools.visibility import VisibilityTools
+from catia_mcp.tools.render_views import RenderViewsTools
 
 def _default_log_path() -> str:
     """Keep the log writable when frozen into Program Files or a USB stick."""
@@ -117,6 +119,8 @@ READ_ONLY_TOOLS = frozenset(
         "catia_get_inertia",
         "catia_get_bounding_box",
         "catia_measure_distance",
+        "vehicle_layout_validate",
+        "vehicle_layout_report",
         "catia_list_features",
         "catia_list_bodies",
         "catia_list_faces",
@@ -151,8 +155,10 @@ class CATIAMCPServer:
         self.assembly_tools = AssemblyTools(self.connection)
         self.activate_node_tools = ActivateNodeTools(self.connection)
         self.measurement_tools = MeasurementTools(self.connection)
+        self.vehicle_layout_tools = VehicleLayoutTools(self.connection)
         self.export_tools = ExportTools(self.connection)
         self.visibility_tools = VisibilityTools(self.connection)
+        self.render_views_tools = RenderViewsTools(self.connection)
         self.environment_tools = EnvironmentTools(self.connection, self._mcp_info)
         self._tool_modules: list[Any] = [
             self.document_tools,
@@ -166,8 +172,10 @@ class CATIAMCPServer:
             self.assembly_tools,
             self.activate_node_tools,
             self.measurement_tools,
+            self.vehicle_layout_tools,
             self.export_tools,
             self.visibility_tools,
+            self.render_views_tools,
             self.environment_tools,
         ]
         self._tool_router: dict[str, Any] = {}
@@ -282,7 +290,12 @@ class CATIAMCPServer:
         logger.info("Tool call: %s(%s)", name, arguments)
         stage = "connect"
         try:
-            if name not in {"catia_connect", "catia_disconnect"}:
+            if name not in {
+                "catia_connect",
+                "catia_disconnect",
+                "vehicle_layout_validate",
+                "vehicle_layout_report",
+            }:
                 self.connection.ensure_connected()
             stage = "connect" if name == "catia_connect" else "execute"
             result = module.execute(name, arguments)

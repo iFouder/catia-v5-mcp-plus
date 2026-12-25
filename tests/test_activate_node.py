@@ -201,7 +201,8 @@ def test_per_node_errors_continue_and_read_shape():
 
 def test_server_exposes_both_tools_and_keeps_them_out_of_read_only():
     full = CATIAMCPServer()
-    assert len(full._tool_router) == 117
+    assert len(full._tool_router) == 120
+    assert "vehicle_layout_validate" in full._tool_router
     assert "catia_activate_node" in full._tool_router
     assert "catia_deactivate_node" in full._tool_router
 

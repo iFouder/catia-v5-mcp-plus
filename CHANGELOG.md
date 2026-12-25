@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- `vehicle_layout_validate` / `vehicle_layout_report`: read-only pure-Python
+  VehicleLayout JSON validation, AABB clearance/interference checks, mass/COG,
+  and JSON/CSV/Markdown reports. No CATIA COM/pywin32 required and no document
+  modifications.
+- `catia_render_views`: a new write/long-running MCP tool that renders a
+  `.CATProduct`/`.3DXML` file or folder in CATIA V5 to seven white-background
+  PNG views (left/right/front/back/top/bottom/axis=iso), a contact sheet,
+  per-file `_report.json` and `_summary.json`. It reuses the standalone
+  renderer core (`catia_mcp/render_views/`) and drives the server's existing
+  CATIA connection. Document policy: the pre-batch active document is kept
+  open; clean target documents are closed without saving; dirty targets are
+  left open. Supports recursive input, full-screen/custom window size,
+  show-all, contact sheet, overwrite/continue, and `dry_run`.
+- `catia_mcp.render_views` package with the seven-view rendering core and tests
+  using fake COM objects/synthetic images (no Windows/CATIA required for tests).
+- `Pillow` runtime dependency for BMP-to-PNG/contact-sheet processing.
+
+### Changed
+
+- Tool count 119 -> 120; read-only mode remains 24 (render views is a write tool).
+- Updated README tool reference and environment test expectations.
+
+## [Unreleased]
+
 ## [1.0.3] - 2026-12-17
 
 ### Added

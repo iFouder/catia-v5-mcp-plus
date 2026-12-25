@@ -14,10 +14,10 @@ Upstream: © 2026 Adam M'HAMDI, Ondřej Schiller, Chong Zhu (MIT). Additions
 
 ## What it does
 
-This MCP server exposes **117 tools** that let an AI agent:
+This MCP server exposes **120 tools** that let an AI agent:
 
 - **Environment check** — `catia_check_environment`: one read-only report with host/OS/Python, COM/pywin32, CATIA release, workbench and factory/Measurable probes, active document (or null), MCP transport/tool count, per-check results and an overall status.
-- **Hide/show** bodies in the active Part and top-level components in an Assembly, by name, without deleting them.
+- **Batch 7-view rendering** — `catia_render_views`: render a CATProduct/3DXML file or folder to seven white-background PNGs (left/right/front/back/top/bottom/axis=iso) plus contact sheet/reports. CATIA opens/renders; source docs are not saved; the pre-batch active document is preserved. Write/long-running, not read-only.
 - **Batch** many validated tool calls in one round trip, with dry-run, stop/continue policy and a per-step report.
 - **Create and manage documents** — new Part, Product (assembly), open, save, close
 - **2D Sketching** — lines, rectangles, circles, arcs, splines, points, constraints
@@ -509,6 +509,34 @@ exact names with `catia_list_bodies` / `catia_list_components` first. Face/edge
 visibility, feature-level visibility and nested assembly components are not
 supported in this version. Hiding the active body can make the next feature
 creation fail; re-activate a body with `catia_set_active_body` if needed.
+
+### Vehicle Layout Tools (2) — read-only / no CATIA changes
+
+| Tool | Description |
+|------|-------------|
+| `vehicle_layout_validate` | Validate a VehicleLayout JSON and check all AABB pairs against `min_clearance`. Returns `ok`, `code`, per-check `distance`/`overlap`/`status`, mass/COG, and summary. Pure Python; works without CATIA/pywin32. |
+| `vehicle_layout_report` | Generate a `json`/`csv`/`markdown` report with the same checks/mass/COG. Pure Python; no CATIA changes. |
+
+These expose the standalone prototype's layout logic through MCP. They do **not** read/move/fix CATIA components or guarantee B-rep/CAE/regulation results. Future write/apply tools should wrap existing `catia_add_component`/`catia_move_component`/`catia_fix_constraint` with `dry_run`/backup/audit and explicit confirmation.
+
+### Render Views Tools (1)
+
+| Tool | Description |
+|------|-------------|
+| `catia_render_views` | Batch-render a `.CATProduct`/`.3DXML` file or folder to seven white-background PNG views (left/right/front/back/top/bottom/axis=iso) plus `_contact_sheet.png`, per-file `_report.json` and a `_summary.json`. CATIA opens/renders; source documents are not saved. The pre-batch active document is preserved; clean target documents are closed without saving, dirty ones are left open. This is a write/long-running tool (not read-only). |
+
+Typical arguments: `input_path`, optional `output_dir`, `recursive`, `fullscreen`, `width`/`height` (together), `show_all`, `contact_sheet`, `overwrite`, `stop_on_error`, `dry_run`. Defaults: folder output `<input>/7views`; file output `<parent>/<stem>_7views`; full screen; show all; contact sheet; overwrite; continue after errors. `dry_run` lists inputs/planned outputs without starting CATIA or writing images.
+
+Examples (dry-run first, then a small folder):
+
+```json
+{"input_path": "D:\\CAD\\samples", "output_dir": "D:\\VIEWS\\batch1", "recursive": true, "dry_run": true}
+```
+```json
+{"input_path": "D:\\CAD\\samples", "output_dir": "D:\\VIEWS\\batch1", "recursive": true, "show_all": true}
+```
+
+CATIA must be installed/licensed on the Windows host. CATIA modal dialogs (import options, errors, licence) can block the call; this tool has no dialog watchdog, so test one file/small folder first. It is a 2D image export/measurement-free renderer, not a B-rep/measurement/interoperability guarantee; 3DXML/CATProduct opening and external references depend on CATIA. See the standalone renderer repo for the full behavior/limitations.
 
 ### Batch Tools (1)
 

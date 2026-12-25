@@ -15,7 +15,8 @@ from catia_mcp.server import CATIAMCPServer
 
 def test_registered_tools_and_schemas_are_unchanged():
     server = CATIAMCPServer()
-    assert len(server._tool_router) == 117
+    assert len(server._tool_router) == 120
+    assert {"vehicle_layout_validate", "vehicle_layout_report"} <= set(server._tool_router)
     for name in (
         "catia_hide_show_body",
         "catia_hide_show_component",
@@ -23,6 +24,7 @@ def test_registered_tools_and_schemas_are_unchanged():
         "catia_check_environment",
         "catia_activate_node",
         "catia_deactivate_node",
+        "catia_render_views",
     ):
         assert name in server._tool_router
     assert not any(name.startswith("catia_caa") for name in server._tool_router)

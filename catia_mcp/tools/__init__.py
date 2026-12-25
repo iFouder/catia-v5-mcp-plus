@@ -11,7 +11,9 @@ from catia_mcp.tools.kinematics import KinematicsTools
 from catia_mcp.tools.assembly import AssemblyTools
 from catia_mcp.tools.activate_node import ActivateNodeTools
 from catia_mcp.tools.measurement import MeasurementTools
+from catia_mcp.tools.vehicle_layout import VehicleLayoutTools
 from catia_mcp.tools.export import ExportTools
+from catia_mcp.tools.render_views import RenderViewsTools
 
 __all__ = [
     "DocumentTools",
@@ -25,5 +27,7 @@ __all__ = [
     "AssemblyTools",
     "ActivateNodeTools",
     "MeasurementTools",
+    "VehicleLayoutTools",
     "ExportTools",
+    "RenderViewsTools",
 ]

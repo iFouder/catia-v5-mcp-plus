@@ -99,7 +99,7 @@ def _tools(report, doc=_PartDoc(), error=None):
         lambda: {
             "transport": "streamable-http",
             "endpoint": "http://192.168.112.66:8766/mcp",
-            "tool_count": 117,
+            "tool_count": 120,
         },
         _Diag(report, error),
     )
@@ -113,7 +113,7 @@ def test_check_environment_ok_contract():
     assert out["com"]["binding"] == "CDispatch"
     assert out["active_document"]["type"] == "CATPart"
     assert out["active_document"]["name"] == "Part7.CATPart"
-    assert out["mcp_server"]["tool_count"] == 117
+    assert out["mcp_server"]["tool_count"] == 120
     assert set(out["workbenches"]) == {
         "SPAWorkbench",
         "PartDesign",
@@ -188,7 +188,8 @@ def test_com_failure_returns_error_envelope():
 
 def test_server_exposes_new_tool_in_read_only_mode():
     server = CATIAMCPServer(read_only=True)
-    assert len(server._tool_router) == 22
+    assert len(server._tool_router) == 24
+    assert "vehicle_layout_report" in server._tool_router
     assert "catia_check_environment" in server._tool_router
     assert "catia_batch" not in server._tool_router
 
