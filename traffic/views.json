@@ -1,6 +1,6 @@
 {
   "totals": {
-    "count": 55,
+    "count": 56,
     "uniques_last_seen": 17,
     "count_last_window": 44
   },
@@ -112,6 +112,11 @@
     },
     {
       "timestamp": "2026-12-30T00:00:00Z",
+      "count": 1,
+      "uniques": 1
+    },
+    {
+      "timestamp": "2026-12-31T00:00:00Z",
       "count": 1,
       "uniques": 1
     }
